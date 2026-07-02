@@ -1,0 +1,59 @@
+<div class="overlay" *ngIf="gameFinished">
+  <div class="popup">
+    <div class="success-circle">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <h2>Congratulations!</h2>
+
+    <p class="subtitle">You completed the typing challenge.</p>
+
+    <div class="badge">
+      <i class="fa-solid fa-award"></i>
+
+      {{ badge }}
+    </div>
+
+    <div class="result-grid">
+      <div class="item">
+        <i class="fa-solid fa-gauge-high"></i>
+
+        <span>Speed</span>
+
+        <strong>{{ wpm }}</strong>
+
+        <small>WPM</small>
+      </div>
+
+      <div class="item">
+        <i class="fa-solid fa-bullseye"></i>
+
+        <span>Accuracy</span>
+
+        <strong>{{ accuracy }}%</strong>
+      </div>
+
+      <div class="item">
+        <i class="fa-solid fa-check-double"></i>
+
+        <span>Correct</span>
+
+        <strong>{{ correctCharacters }}</strong>
+      </div>
+
+      <div class="item">
+        <i class="fa-solid fa-xmark"></i>
+
+        <span>Mistakes</span>
+
+        <strong>{{ mistakes }}</strong>
+      </div>
+    </div>
+
+    <button (click)="playAgain.emit()">
+      <i class="fa-solid fa-rotate-right"></i>
+
+      Play Again
+    </button>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h1>
+        <i class="fa-solid fa-keyboard"></i>
+
+        TypingSpeed Pro
+      </h1>
+
+      <p>Improve your typing speed and accuracy.</p>
+    </div>
+
+    <app-controls
+      [difficulty]="game.difficulty"
+      [selectedTime]="game.selectedTime"
+      [gameStarted]="game.gameStarted"
+      (difficultyChange)="onDifficultyChange($event)"
+      (selectedTimeChange)="onTimeChange($event)"
+    >
+    </app-controls>
+
+    <!-- Stats -->
+    <app-stats [timeLeft]="game.timeLeft" [wpm]="game.wpm" [accuracy]="game.accuracy"> </app-stats>
+
+    <!-- Paragraph -->
+
+    <app-paragraph [characters]="characters" [typedText]="typedText"> </app-paragraph>
+
+    <!-- Typing Area -->
+
+    <app-typing-input
+      [typedText]="typedText"
+      [gameFinished]="game.gameFinished"
+      (typedTextChange)="updateTypedText($event)"
+    >
+    </app-typing-input>
+
+    <!-- Progress -->
+
+    <app-progress-bar [progress]="game.progress"> </app-progress-bar>
+
+    <!-- Button -->
+
+    <button (click)="restartGame()">Restart</button>
+
+    <!-- High Score -->
+    <app-high-score [bestWpm]="bestWpm" [bestAccuracy]="bestAccuracy"> </app-high-score>
+  </div>
+
+  <div class="overlay" *ngIf="game.gameFinished">
+    <div class="popup">
+      <app-game-over
+        [gameFinished]="game.gameFinished"
+        [wpm]="game.wpm"
+        [accuracy]="game.accuracy"
+        [correctCharacters]="correctCharacters"
+        [mistakes]="mistakes"
+        [badge]="game.badge"
+        (playAgain)="restartGame()"
+      >
+      </app-game-over>
+    </div>
+  </div>
+</div>

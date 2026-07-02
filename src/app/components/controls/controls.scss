@@ -1,0 +1,183 @@
+.settings-card {
+
+  background: rgba(255,255,255,.03);
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 20px;
+
+  padding: 20px;//25px;
+
+  margin-bottom: 18px;//35px;
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+      0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.settings-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.settings-title i{
+
+    width:45px;
+
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#7c3aed,#2563eb);
+
+    box-shadow:0 10px 25px rgba(124,58,237,.4);
+
+}
+
+.controls{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+}
+
+.control-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.control-group label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+    color:#cbd5e1;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.control-group label i{
+
+    color:#8b5cf6;
+
+}
+
+.control-group select{
+
+    width:100%;
+
+    height:58px;
+
+    padding:0 18px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:linear-gradient(
+        135deg,
+        rgba(30,41,59,.95),
+        rgba(15,23,42,.95)
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    outline:none;
+
+}
+
+.control-group select:hover{
+
+    border-color:#7c3aed;
+
+    transform:translateY(-2px);
+
+}
+
+.control-group select:focus{
+
+    border-color:#8b5cf6;
+
+    box-shadow:
+        0 0 0 4px rgba(124,58,237,.15);
+
+}
+
+.control-group select:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+.control-group select option{
+
+    background:#1e293b;
+
+    color:white;
+
+}
+
+@media(max-width:768px){
+
+.settings-card{
+
+padding:20px;
+
+}
+
+.controls{
+
+grid-template-columns:1fr;
+
+gap:18px;
+
+}
+
+}

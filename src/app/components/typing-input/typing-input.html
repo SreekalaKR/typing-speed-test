@@ -1,0 +1,27 @@
+<div class="typing-card">
+  <div class="typing-header">
+    <div class="title">
+      <i class="fa-solid fa-keyboard"></i>
+      <span>Typing Area</span>
+    </div>
+
+    <div class="status" *ngIf="!gameFinished">
+      <span class="dot"></span>
+      Ready to Type
+    </div>
+
+    <div class="status finished" *ngIf="gameFinished">
+      <i class="fa-solid fa-circle-check"></i>
+      Test Completed
+    </div>
+  </div>
+
+  <textarea
+    #typingBox
+    [ngModel]="typedText"
+    (ngModelChange)="onInput($event)"
+    [disabled]="gameFinished"
+    rows="7"
+    placeholder="Start typing here..."
+  ></textarea>
+</div>

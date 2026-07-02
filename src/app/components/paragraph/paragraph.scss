@@ -1,0 +1,213 @@
+.paragraph-card {
+
+  margin-bottom: 18px;
+
+  background: rgba(255,255,255,.03);
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 22px;
+
+  padding: 20px;
+
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 18px 45px rgba(0,0,0,.28);
+
+}
+
+.paragraph-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:22px;
+
+  flex-wrap:wrap;
+
+  gap:15px;
+
+}
+
+.title{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  color:white;
+
+  font-size:20px;
+
+  font-weight:700;
+
+}
+
+.title i{
+
+  width:42px;
+
+  height:42px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  border-radius:12px;
+
+  color:white;
+
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+
+}
+
+.hint{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  color:#94a3b8;
+
+  font-size:14px;
+
+}
+
+.paragraph-box{
+
+  position:relative;
+
+  min-height:110px;
+
+  padding:28px;
+
+  border-radius:18px;
+
+  background:linear-gradient(
+      135deg,
+      rgba(15,23,42,.95),
+      rgba(30,41,59,.95)
+  );
+
+  border:1px solid rgba(255,255,255,.08);
+
+  font-size:28px;
+
+  line-height:2;
+
+  overflow-wrap:anywhere;
+
+}
+
+.paragraph-box span{
+
+  position:relative;
+
+  color:#64748b;
+
+  transition:.15s;
+
+  white-space:pre-wrap;
+
+  font-weight:500;
+
+}
+
+.correct{
+
+  color:#22c55e !important;
+
+}
+
+.incorrect{
+
+  color:#ef4444 !important;
+
+  background:rgba(239,68,68,.18);
+
+  border-radius:4px;
+
+}
+
+.current{
+
+  color:#ffffff;
+
+}
+
+.current::after{
+
+  content:"";
+
+  position:absolute;
+
+  left:-3px;
+
+  top:-4px;
+
+  width:3px;
+
+  height:34px;
+
+  border-radius:5px;
+
+  background:#8b5cf6;
+
+  box-shadow:0 0 15px #8b5cf6;
+
+  animation:blink .9s infinite;
+
+}
+
+@keyframes blink{
+
+  0%,100%{
+
+      opacity:1;
+
+  }
+
+  50%{
+
+      opacity:.2;
+
+  }
+
+}
+
+@media(max-width:768px){
+
+.paragraph-card{
+
+padding:18px;
+
+}
+
+.paragraph-box{
+
+font-size:22px;
+
+line-height:1.9;
+
+padding:20px;
+
+min-height:150px;
+
+}
+
+.title{
+
+font-size:18px;
+
+}
+
+}

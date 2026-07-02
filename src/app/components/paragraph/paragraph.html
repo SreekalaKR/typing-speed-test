@@ -1,0 +1,24 @@
+<div class="paragraph-card">
+  <div class="paragraph-header">
+    <div class="title">
+      <i class="fa-solid fa-quote-left"></i>
+      <span>Quote to Type</span>
+    </div>
+
+    <div class="hint">
+      <i class="fa-regular fa-keyboard"></i>
+      Type exactly as shown
+    </div>
+  </div>
+
+  <div class="paragraph-box">
+    <span
+      *ngFor="let char of characters; let i = index"
+      [class.correct]="i < typedText.length && typedText[i] === char"
+      [class.incorrect]="i < typedText.length && typedText[i] !== char"
+      [class.current]="i === typedText.length"
+    >
+      {{ char }}
+    </span>
+  </div>
+</div>

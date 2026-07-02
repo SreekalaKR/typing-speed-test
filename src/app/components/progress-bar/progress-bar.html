@@ -1,0 +1,16 @@
+<div class="progress-card">
+  <div class="progress-header">
+    <div class="title">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Progress</span>
+    </div>
+
+    <div class="percentage">{{ progress }}%</div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" [style.width.%]="progress">
+      <div class="shine"></div>
+    </div>
+  </div>
+</div>

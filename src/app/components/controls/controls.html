@@ -1,0 +1,42 @@
+<div class="settings-card">
+  <div class="settings-title">
+    <i class="fa-solid fa-sliders"></i>
+    <span>Test Settings</span>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>
+        <i class="fa-solid fa-layer-group"></i>
+        Difficulty
+      </label>
+
+      <select
+        [ngModel]="difficulty"
+        (ngModelChange)="difficultyChange.emit($event)"
+        [disabled]="gameStarted"
+      >
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>
+        <i class="fa-regular fa-clock"></i>
+        Test Time
+      </label>
+
+      <select
+        [ngModel]="selectedTime"
+        (ngModelChange)="selectedTimeChange.emit($event)"
+        [disabled]="gameStarted"
+      >
+        <option [ngValue]="30">30 Seconds</option>
+        <option [ngValue]="60">60 Seconds</option>
+        <option [ngValue]="120">120 Seconds</option>
+      </select>
+    </div>
+  </div>
+</div>
